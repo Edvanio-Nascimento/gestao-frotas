@@ -104,7 +104,7 @@ public class VeiculoService {
 
     private void validarAnoModelo(Year anoFab, Year anoMod) {
 
-        if (!anoMod.equals(anoFab) && !anoMod.equals(anoFab.equals(anoFab.plusYears(1)))) {
+        if (!anoMod.equals(anoFab) && !anoMod.equals(anoFab.plusYears(1))) {
             throw new AnoModeloInvalidoException("Ano do modelo deve ser igual ao ano de fabricação ou 1 ano subsequente.");
         }
 

@@ -48,7 +48,13 @@ public class GlobalExcpetionHandler {
         String origemErro = ex.getMostSpecificCause().getMessage();
 
         if (origemErro != null && origemErro.toLowerCase().contains("uk_veiculo_placa")) {
-            throw new PlacaDuplicadaException("Já existe um veículo cadastrado com esta placa.");
+            ApiErrorResponse error = new ApiErrorResponse(
+                    HttpStatus.CONFLICT.value(),
+                    "Já existe um veículo cadastrado com esta placa.",
+                    LocalDateTime.now()
+            );
+
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
         }
 
         ApiErrorResponse error = new ApiErrorResponse(
@@ -94,6 +100,18 @@ public class GlobalExcpetionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
 
+    }
+
+    @ExceptionHandler(QuilometragemInvalidaException.class)
+    public ResponseEntity<ApiErrorResponse> handleQuilometragemInvalidaException(QuilometragemInvalidaException ex) {
+
+        ApiErrorResponse error = new ApiErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
 }
